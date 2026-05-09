@@ -1,0 +1,35 @@
+<!--
+  Add these permissions inside the <manifest> tag in:
+  android/app/src/main/AndroidManifest.xml
+  (after running: npx cap add android)
+-->
+
+<!-- Location permissions -->
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+
+<!-- Keep CPU awake during GPS tracking -->
+<uses-permission android:name="android.permission.WAKE_LOCK" />
+
+<!-- Foreground service for background GPS (Android 9+) -->
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+
+<!-- Network state -->
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<uses-permission android:name="android.permission.INTERNET" />
+
+<!-- Battery optimization bypass (shows "keep running" prompt) -->
+<uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+<!--
+  Also add this inside <application> in the same AndroidManifest.xml
+  to allow cleartext traffic to your backend (if not using HTTPS):
+  android:usesCleartextTraffic="true"
+
+  And add the background geolocation service:
+  <service
+      android:name="com.transistorsoft.locationmanager.service.TrackingService"
+      android:foregroundServiceType="location" />
+-->
